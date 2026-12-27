@@ -13,3 +13,5 @@ Avant de modifier la page ou le style, se demander si le changement est local ou
 À garder sur la page : le bandeau `pg-strip` qui ramène au playground, le thème clair / sombre automatique, le responsive (pas de défilement horizontal sur mobile), les 2 polices du playground et aucune autre (Bricolage Grotesque via `--pg-font` du kit, JetBrains Mono via `--pg-mono`), les couleurs du dégradé de son icône (`--pg-accent` / `--pg-accent-2`) sans autre couleur décorative.
 
 Le bandeau est caché dans l'appli Android et la PWA installée ; si les fichiers du kit changent, augmenter `CACHE` dans `sw.js`.
+
+L'onglet affiché est dans l'adresse (`?vue=locataires`, `?vue=historique`, `?vue=reglages` ; `showView` dans `js/app.js`), pas dans l'appli Android. Seulement le nom de l'onglet : jamais de locataire, d'adresse ni de montant dans une adresse. Pas de `rel="canonical"` ni d'`og:url` sur cette page : ils renverraient l'aperçu d'un tel lien vers l'accueil.

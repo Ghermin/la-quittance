@@ -1,4 +1,4 @@
-var CACHE = 'quittance-loyer-v15';
+var CACHE = 'quittance-loyer-v16';
 var ASSETS = [
     './',
     './index.html',

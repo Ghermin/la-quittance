@@ -139,8 +139,19 @@
 
     var currentView = 'new';
 
+    // L'onglet est dans l'adresse (?vue=locataires…) : la recharger ou la copier ramène au même onglet.
+    // Seulement le nom de l'onglet : jamais de locataire, d'adresse ni de montant.
+    var VIEW_URL = { tenants: 'locataires', history: 'historique', settings: 'reglages' };
+    function viewFromUrl() {
+        var v = new URLSearchParams(window.location.search).get('vue');
+        return Object.keys(VIEW_URL).filter(function (k) { return VIEW_URL[k] === v; })[0] || 'new';
+    }
+
     function showView(name) {
         currentView = name;
+        if (!native) {
+            try { history.replaceState(null, '', window.location.pathname + (VIEW_URL[name] ? '?vue=' + VIEW_URL[name] : '')); } catch (e) { /* page ouverte en fichier */ }
+        }
         $$('[data-view]').forEach(function (v) {
             v.hidden = v.getAttribute('data-view') !== name;
         });
@@ -1519,6 +1530,6 @@
 
     initNewForm();
     renderHeader();
-    showView('new');
+    showView(native ? 'new' : viewFromUrl());
     initReminder();
 })();
